@@ -1,0 +1,135 @@
+{% extends 'adminlte/base.html' %}
+
+{% load static %}
+
+{% block title %}Category Budget{% endblock %}
+
+{% block content %}
+<style>
+  h3, h5 {
+    animation: fadeInDown 0.8s ease;
+  }
+
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn {
+    transition: transform 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  .progress {
+    height: 20px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    font-weight: bold;
+    transition: width 1s ease;
+  }
+
+  table tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="container mt-4">
+  <h3 class="mb-4 text-center">📂 Set Category Budget</h3>
+
+  <!--  Budget Form -->
+  <div class="card mb-4 shadow-sm rounded-4">
+    <div class="card-body">
+      <form method="POST">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+          </div>
+          <div class="col-md-6 mb-3">
+            {{ form.limit.label_tag }}
+            {{ form.limit }}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">➕ Add Budget</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Existing Budgets -->
+  <div class="card shadow-sm rounded-4">
+    <div class="card-body">
+      <h5 class="mb-3">📊 Your Category Budgets</h5>
+
+      {% if budgets %}
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Category</th>
+              <th>Limit (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in budgets %}
+              <tr>
+                <td>{{ b.category }}</td>
+                <td>₹{{ b.limit }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="text-muted">No budgets set yet.</p>
+      {% endif %}
+
+      <!--  Progress Bars -->
+      {% if progress_data %}
+        <h5 class="mt-4 mb-2">📉 Spending Progress</h5>
+        {% for item in progress_data %}
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <strong>{{ item.category }}</strong>
+              <span>₹{{ item.spent }} / ₹{{ item.limit }}</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar 
+                {% if item.percent >= 100 %}bg-danger
+                {% elif item.percent >= 75 %}bg-warning
+                {% else %}bg-success{% endif %}"
+                role="progressbar"
+                style="width: {{ item.percent }}%;"
+              >
+                {{ item.percent }}%
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">No data to show yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'adminlte/base.html' %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<style>
+  .login-card {
+    animation: fadeSlideUp 0.8s ease-out;
+    border: 1px solid #dee2e6;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .login-card:hover {
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.15);
+  }
+
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .login-btn {
+    transition: all 0.3s ease;
+  }
+
+  .login-btn:hover {
+    transform: scale(1.05);
+    background-color: #0d6efd;
+    color: #fff;
+  }
+
+  input:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25) !important;
+  }
+</style>
+
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card shadow-sm rounded-4 login-card">
+      <div class="card-body">
+        <h3 class="text-center mb-4 text-primary">🔐 Login to Your Account</h3>
+
+        <!-- Flash Messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Enter username" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter password" required />
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary login-btn">🔓 Login</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          Don't have an account? <a href="{% url 'signup' %}" class="text-decoration-none">Signup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'adminlte/base.html' %}
+{% load static %}
+
+{% block title %}Welcome - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+  <h1 class="fw-bold text-primary">Welcome to <span class="text-success">Expense Tracker</span></h1>
+  <p class="text-muted">Manage your expenses, set smart budgets, and analyze your spending patterns — all in one place.</p>
+
+  <!--  Get Started Button -->
+  <a href="{% url 'login' %}" class="btn btn-primary mt-3 px-4 py-2 shadow">
+    🚀 Get Started
+  </a>
+
+  <!-- 🔹 Features Overview -->
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-primary fs-2 mb-2">💼</div>
+        <h5>Track Expenses</h5>
+        <p class="text-muted">Log daily expenses and keep your spending organized and categorized for clarity.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-success fs-2 mb-2">📊</div>
+        <h5>Visual Insights</h5>
+        <p class="text-muted">Understand your financial habits better with intuitive pie and bar charts.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-warning fs-2 mb-2">🔐</div>
+        <h5>Secure & Personalized</h5>
+        <p class="text-muted">Safe login, profile image, and protected access — your data is yours only.</p>
+      </div>
+    </div>
+  </div>
+
+  <!--  How It Works -->
+  <h3 class="text-center mt-5 mb-4"><span class="text-danger">📌</span> How It Works</h3>
+  <div class="row justify-content-center">
+    <div class="col-md-3 mb-3">
+      <div class="card shadow-sm p-3">
+        <div class="fs-3 text-purple">➕</div>
+        <h6 class="mt-2">Add Expense</h6>
+        <p class="text-muted small">Log daily spending across categories.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card shadow-sm p-3">
+        <div class="fs-3 text-info">📈</div>
+        <h6 class="mt-2">See Charts</h6>
+        <p class="text-muted small">Visualize data with Pie & Bar charts.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card shadow-sm p-3">
+        <div class="fs-3 text-primary">📅</div>
+        <h6 class="mt-2">Use Calendar</h6>
+        <p class="text-muted small">Track expenses over the month.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card shadow-sm p-3">
+        <div class="fs-3 text-warning">💡</div>
+        <h6 class="mt-2">Get Insights</h6>
+        <p class="text-muted small">Smart analyzer for budgeting tips.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5 text-muted small">
+    Made with ❤️ for smart spenders | © 2025 Expense Tracker
+  </footer>
+</div>
+{% endblock %}

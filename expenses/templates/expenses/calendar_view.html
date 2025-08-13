@@ -1,0 +1,144 @@
+{% extends 'adminlte/base.html' %}
+{% load custom_filters %}
+{% load static %}
+
+{% block title %}Expense Calendar{% endblock %}
+
+{% block content %}
+<style>
+  h3 {
+    animation: fadeInDown 0.6s ease;
+  }
+
+  .calendar-nav a {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .calendar-nav a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  table {
+    border-radius: 10px;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease;
+  }
+
+  td {
+    vertical-align: top;
+    padding: 6px;
+    transition: background-color 0.3s ease;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    height: 100px;
+  }
+
+  td:hover {
+    background-color: #f1f1f1 !important;
+  }
+
+  .total-amount {
+    font-size: 0.8rem;
+    color: #000;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: 5px;
+    display: inline-block;
+    animation: fadeIn 0.4s ease;
+    font-weight: 600;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
+
+<div class="container mt-4">
+  <h3 class="text-center mb-4">📅 Expense Calendar - {{ month }}/{{ year }}</h3>
+
+  <!-- Navigation -->
+  <div class="calendar-nav d-flex justify-content-between mb-3">
+    <a href="?month={{ month|add:"-1" }}&year={{ year }}" class="btn btn-outline-secondary">⬅️ Previous</a>
+    <a href="?month={{ month|add:"1" }}&year={{ year }}" class="btn btn-outline-secondary">Next ➡️</a>
+  </div>
+
+  <!-- Calendar Table -->
+  <div class="table-responsive shadow-sm rounded-4">
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for week in month_calendar %}
+        <tr>
+          {% for day in week %}
+          {% if day == 0 %}
+          <td></td>
+          {% else %}
+          {% with total=day_total_map|dict_get:day %}
+          <td style="
+              {% if total %}
+                {% if total >= 5000 %}
+                  background-color: #f8d7da;
+                {% elif total >= 1000 %}
+                  background-color: #fff3cd;
+                {% elif total > 0 %}
+                  background-color: #d1e7dd;
+                {% endif %}
+              {% endif %}
+          ">
+            <div><strong>{{ day }}</strong></div>
+            {% if total %}
+              <div class="total-amount">₹{{ total }}</div>
+            {% endif %}
+          </td>
+          {% endwith %}
+          {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}     

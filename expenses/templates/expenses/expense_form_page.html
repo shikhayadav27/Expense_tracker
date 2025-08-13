@@ -1,0 +1,62 @@
+{% extends 'adminlte/base.html' %}
+{% load static %}
+
+{% block title %}Add Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+<style>
+  .expense-form input,
+  .expense-form select,
+  .expense-form textarea {
+    transition: all 0.3s ease-in-out;
+  }
+  .expense-form input:focus,
+  .expense-form select:focus,
+  .expense-form textarea:focus {
+    box-shadow: 0 0 5px rgba(25, 135, 84, 0.5);
+    border-color: #198754;
+  }
+  .btn-success:hover {
+    transform: scale(1.05);
+    background-color: #157347;
+    transition: 0.2s ease-in-out;
+  }
+  .card.animate-fade { animation: fadeSlide 0.5s ease-in-out; }
+  @keyframes fadeSlide {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+
+<div class="container mt-5">
+  <h3 class="text-center mb-4 fw-bold text-success">➕Add New Expense</h3>
+
+  <div class="card shadow-sm rounded-4 animate-fade">
+    <div class="card-body expense-form">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+         
+          <div class="col-md-4">
+            <label class="form-label"> 📂Category</label>
+            {{ form.category }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">  💰Amount</label>
+            {{ form.amount }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">📅 Date</label>
+            {{ form.date }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">📝 Description</label>
+            {{ form.description }}
+          </div>
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-success px-4 py-2 shadow-sm"> Add Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

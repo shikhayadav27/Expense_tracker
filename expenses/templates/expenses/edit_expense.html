@@ -1,0 +1,95 @@
+{% extends 'adminlte/base.html' %}
+{% load static %}
+
+{% block title %}Edit Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+<style>
+  .edit-form label {
+    font-weight: 600;
+  }
+
+  .edit-form input,
+  .edit-form select,
+  .edit-form textarea {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .edit-form input:focus,
+  .edit-form select:focus,
+  .edit-form textarea:focus {
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    border-color: #0d6efd;
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background-color: #6c757d;
+    transform: scale(1.05);
+    transition: 0.2s;
+  }
+
+  .form-card {
+    animation: fadeSlide 0.5s ease-in-out;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="container mt-5">
+  <h3 class="mb-4 text-center fw-bold text-primary"> Edit Your Expense</h3>
+
+  <!--  Flash Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!--  Edit Form -->
+  <form method="POST" class="form-card mx-auto shadow p-4 bg-white rounded-4 edit-form" style="max-width: 600px;">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="{{ form.amount.id_for_label }}" class="form-label"> Amount (₹)</label>
+      {{ form.amount }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.category.id_for_label }}" class="form-label"> Category</label>
+      {{ form.category }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.description.id_for_label }}" class="form-label"> Description</label>
+      {{ form.description }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.date.id_for_label }}" class="form-label"> Date</label>
+      {{ form.date }}
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button type="submit" class="btn btn-primary shadow-sm px-4"> Update</button>
+      <a href="{% url 'dashboard' %}" class="btn btn-secondary shadow-sm px-4">❌ Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'adminlte/base.html' %}
+{% block title %}AI Analyzer{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold">🤖 Smart AI Spending Analyzer</h2>
+  <hr class="mb-4">
+
+  <div class="row g-4">
+
+    <!--  Streak Insights -->
+    <div class="col-md-6">
+      <div class="card shadow-sm rounded-4 border-start border-4 border-success animate__animated animate__fadeInLeft">
+        <div class="card-body">
+          <h5 class="card-title mb-3">🔥 Streak Insights</h5>
+          <p>🟢 <strong>Active Streak:</strong> {{ streaks.active_streak }} day(s)</p>
+          <p>🏅 <strong>Longest Streak:</strong> {{ streaks.longest_streak }} day(s)</p>
+          <p>⛔ <strong>Last Break:</strong> {{ streaks.last_break }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!--  Budget & Prediction -->
+    <div class="col-md-6">
+      <div class="card shadow-sm rounded-4 border-start border-4 border-primary animate__animated animate__fadeInRight">
+        <div class="card-body">
+          <h5 class="card-title mb-3">📊 Budget & Prediction</h5>
+          <p>🔮 <strong>Predicted Spend:</strong> ₹{{ prediction }}</p>
+          {% if monthly_limit %}
+          <p>📉 <strong>Monthly Budget:</strong> ₹{{ monthly_limit }}</p>
+          {% endif %}
+          {% if suggestion %}
+          <p class="text-dark">💡 <strong>Tip:</strong> {{ suggestion }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!--  Daily Spend Chart -->
+    <div class="col-md-12">
+      <div class="card shadow-sm rounded-4 animate__animated animate__fadeInUp mt-2">
+        <div class="card-body text-center">
+          <h5 class="card-title mb-3">📈 Daily Spend (Last 30 Days)</h5>
+          <img src="data:image/png;base64,{{ chart }}" class="img-fluid rounded-3 shadow" style="max-height: 300px;" />
+        </div>
+      </div>
+    </div>
+
+    <!--  Summary Box -->
+    <div class="col-md-12">
+      <div class="card mt-4 p-4 shadow-lg rounded-4 bg-light animate__animated animate__fadeInUp">
+        <h5>Total Spent: ₹{{ total_spent }}</h5>
+        {% if top_category_name %}
+          <p>🏆 Top Category: <strong>{{ top_category_name }}</strong> (₹{{ top_category_amount }})</p>
+        {% else %}
+          <p>No spending data yet.</p>
+        {% endif %}
+        <p>📅 Avg Daily Spend (last 30 days): ₹{{ avg_daily }}</p>
+        <p>Status: <strong class="{% if 'Overspending' in trend_msg %}text-danger{% else %}text-success{% endif %}">
+          {{ trend_msg }}</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

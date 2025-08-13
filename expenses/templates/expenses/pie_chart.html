@@ -1,0 +1,49 @@
+{% extends 'adminlte/base.html' %}
+{% block title %}Pie Chart - Expense Tracker{% endblock %}
+
+{% block content %}
+<style>
+  h3 {
+    animation: fadeInDown 0.6s ease;
+  }
+
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  img {
+    transition: transform 0.4s ease-in-out;
+    border-radius: 10px;
+  }
+  img:hover {
+    transform: scale(1.03);
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container mt-4">
+  <h3 class="text-center mb-4">🥧 Pie Chart (Category-wise Expenses)</h3>
+  <div class="card shadow-sm rounded-4">
+    <div class="card-body d-flex justify-content-center align-items-center">
+      {% if chart %}
+        <img src="data:image/png;base64,{{ chart }}" alt="Pie Chart" class="img-fluid" />
+      {% else %}
+        <p class="text-muted">No data available for pie chart.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
